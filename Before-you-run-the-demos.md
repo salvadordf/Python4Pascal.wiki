@@ -16,4 +16,4 @@ You can download the installer from [official Python download page.](https://www
 # Android
 Python4Pascal can only use the official embeddable Python package for Android.
 
-You can donwload the package from [official Python download page.](https://www.python.org/downloads/android/).
+You can donwload the package from [official Python download page.](https://www.python.org/downloads/android/)

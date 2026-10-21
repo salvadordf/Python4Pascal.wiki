@@ -11,9 +11,9 @@ Python4Pascal uses the Python binaries installed in the operating system.
 # macOS
 Python4Pascal uses the Python binaries installed in the operating system.
 
-You can download the installer from [official Python download page.](https://www.python.org/downloads/macos/)
+You can download the installer from the [official Python download page.](https://www.python.org/downloads/macos/)
 
 # Android
 Python4Pascal can only use the official embeddable Python package for Android.
 
-You can donwload the package from [official Python download page.](https://www.python.org/downloads/android/)
+You can donwload the package from the [official Python download page.](https://www.python.org/downloads/android/)

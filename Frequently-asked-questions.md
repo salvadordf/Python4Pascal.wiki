@@ -8,6 +8,8 @@ For example, the function _PyDict_GetItem_ is used by the _TPyDict.GetItem_ func
 
 All Python4Pascal unit names start with "_uP4P._" and the rest of the name is the name of the class without the "T". For example, the TPyDict class is available in the _uP4P.PyDict.pas_ unit.
 
+If you decide to use low level functions you can find them in the uP4P.LibFunctions unit.
+
 ### How does Python4Pascal handle the Python objects lifecycle?
 
 Python keeps track of all the objects used by the code and deletes them periodically with the garbage collector when they are no longer used.

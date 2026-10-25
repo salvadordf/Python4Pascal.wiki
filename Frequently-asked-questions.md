@@ -37,3 +37,7 @@ A few Python types are never destroyed and they require some especial handling. 
 Due to internal changes in recent versions of Python it's recommended to use the TPyNone and TPyBool functions to get instances of these objects. 
 
 As you can see, some of the functions in those classes return a IPyObject instance and some return a PPyObject pointer. The functions returning IPyObject instances can be used in Python4Pascal functions. In case of callback methods you may have to use the functions that return a PPyObject pointer as a callback result.
+
+### How are strings handled by Python4Pascal?
+
+Python4Pascal uses the native string type for each IDE and converts the strings to the string format used by the Python API automatically. 

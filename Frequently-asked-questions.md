@@ -14,7 +14,7 @@ Python keeps track of all the objects used by the code and deletes them periodic
 
 All object types in Python are extensions of an internal Python type called PyObject.
 
-Speaking in Delphi terms, PyObjects are a record which contain a reference count field. The garbage collector will delete a PyObject if the reference count reaches zero.
+Speaking in Delphi/Lazarus terms, PyObjects are a record which contain a reference count field. The garbage collector will delete a PyObject if the reference count reaches zero.
 
 Using Python objects with the low level API functions can be tricky because you need to know exactly when to increase or decrease the reference count of all objects in order to avoid memory leaks.
 

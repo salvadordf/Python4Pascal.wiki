@@ -27,3 +27,11 @@ All the constructor functions return an IPyObject instance and most of the funct
 There are however some occasions when you need to handle PyObjects directly. For example, in callback methods.
 
 It's recommended to read the Python documentation about [reference counting](https://docs.python.org/3.15/c-api/intro.html#reference-count-details).
+
+### How does Python4Pascal handle the immortal Python objects?
+
+A few Python types are never destroyed and they require some especial handling. Some examples of immortal objects are the [None objects](https://docs.python.org/3.15/c-api/none.html#the-none-object) and the [Boolean objects](https://docs.python.org/3.15/c-api/bool.html#boolean-objects).
+
+Due to internal changes in recent versions of Python it's recommended to use the TPyNone and TPyBool functions to get instances of these objects. 
+
+As you can see, some of the functions in those classes return a IPyObject instance and some return a PPyObject pointer. The functions returning IPyObject instances can be used in Python4Pascal functions. In case of callback methods you may have to use the functions that return a PPyObject pointer as a callback result.

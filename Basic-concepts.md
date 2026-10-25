@@ -1,3 +1,13 @@
+### Where are all the low level Python functions?
+
+Python4Pascal has class functions that use all the low level Python function internally.
+
+You can easily find them replacing the underscore with a dot and adding a "T" at the start to the function name. 
+
+For example, the function _PyDict_GetItem_ is used by the _TPyDict.GetItem_ function. All the low level functions that start with "_PyDict__" are used by the _TPyDict_ class.
+
+All Python4Pascal unit names start with "_uP4P._" and the rest of the name is the name of the class without the "T". For example, the TPyDict class is available in the _uP4P.PyDict.pas_ unit.
+
 ### The Python objects lifetime
 Python keeps track of all the objects used by the code and deletes them periodically with the garbage collector when they are no longer used.
 
@@ -12,6 +22,8 @@ Python4Pascal uses the **IPyObject** interface to simplify using the Python obje
 All interfaces are automatically destroyed when they go out of scope and IPyObject will decrease the reference count at that moment.
 
 All the constructor functions return an IPyObject instance and most of the functions use IPyObject parameters. The Python4Pascal functions will increase or decrease the reference count automatically.
+
+
 
 There are however some occasions when you need to handle PyObjects directly. For example, in callback methods.
 

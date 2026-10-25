@@ -32,7 +32,7 @@ It's recommended to read the Python documentation about [reference counting](htt
 
 ### How does Python4Pascal handle the immortal Python objects?
 
-A few Python types are never destroyed and they require some especial handling. Some examples of immortal objects are the [None objects](https://docs.python.org/3.15/c-api/none.html#the-none-object) and the [Boolean objects](https://docs.python.org/3.15/c-api/bool.html#boolean-objects).
+A few Python types are never destroyed and they require some especial handling. Some examples of [immortal objects](https://docs.python.org/3.15/glossary.html#term-immortal) are the [None objects](https://docs.python.org/3.15/c-api/none.html#the-none-object) and the [Boolean objects](https://docs.python.org/3.15/c-api/bool.html#boolean-objects).
 
 Due to internal changes in recent versions of Python it's recommended to use the TPyNone and TPyBool functions to get instances of these objects. 
 

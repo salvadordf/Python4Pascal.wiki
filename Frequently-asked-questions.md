@@ -8,7 +8,8 @@ For example, the function _PyDict_GetItem_ is used by the _TPyDict.GetItem_ func
 
 All Python4Pascal unit names start with "_uP4P._" and the rest of the name is the name of the class without the "T". For example, the TPyDict class is available in the _uP4P.PyDict.pas_ unit.
 
-### The Python objects lifetime
+### How does Python4Pascal handle the Python objects lifecycle?
+
 Python keeps track of all the objects used by the code and deletes them periodically with the garbage collector when they are no longer used.
 
 All object types in Python are extensions of an internal Python type called PyObject.
@@ -22,8 +23,6 @@ Python4Pascal uses the **IPyObject** interface to simplify using the Python obje
 All interfaces are automatically destroyed when they go out of scope and IPyObject will decrease the reference count at that moment.
 
 All the constructor functions return an IPyObject instance and most of the functions use IPyObject parameters. The Python4Pascal functions will increase or decrease the reference count automatically.
-
-
 
 There are however some occasions when you need to handle PyObjects directly. For example, in callback methods.
 

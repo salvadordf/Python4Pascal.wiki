@@ -100,3 +100,9 @@ If you prefer to have full control of the data type conversions or you prefer to
 PythonClassWrapper has a _TMyClass_ class that uses the Python4Pascal functions to wrap the Python class called _MyClass_. All TMyClass function results and arguments use Delphi/Lazarus types.
 
 Some old Delphi versions have known memory leaks while using variants and at the time of this writing Lazarus has issues using custom variants. In those cases it's recomended to use a Python class wrapper.
+
+### How to send information between Python code and Delphi/Lazarus code?
+
+There are several ways to send and receive information from/to Python:
+1. The quickest way is just running custom Python code and add your data in the string variable with the Python code. To get the results just use the GlobalP4PEngine.OnOutputMessage event to parse the output messages with the result data.
+2. A much better way is to use a custom module, variants or wrapper classes. The functions in that module can be used by the Python code to send data in the function parameters to Delphi/Lazarus. The variants or the wrapper classes can be used by the Delphi/Lazarus code to call Python functions and get the results directly.

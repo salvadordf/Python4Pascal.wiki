@@ -115,7 +115,7 @@ Extension modules are in fact a normal library (dll/so/dylib) that exports a esp
 
 Recent Python versions have changed the name of the exported function. Older Python versions initialize [extensions](https://docs.python.org/3.14/c-api/extension-modules.html) with _PyInit_extensionname_. Python 3.15 initializes [extensions](https://docs.python.org/3.15/c-api/extension-modules.html) with _PyModExport_extensionname_.
 
-The [SimplePythonExtension](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/SimplePythonExtension) demo shows how to create a simple module extension.
+The [SimplePythonExtension](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/SimplePythonExtension) demo shows how to create a simple extension module.
 
 Notice that the exported functions create GlobalP4PEngine and then call GlobalP4PEngine.LoadInExtensionModule before creating the module. 
 

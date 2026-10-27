@@ -4,7 +4,7 @@ Python4Pascal has class functions that use all the low level Python function int
 
 You can easily find them replacing the underscore with a dot and adding a "T" at the start to the function name. 
 
-For example, the function _PyDict_GetItem_ is used by the _TPyDict.GetItem_ function. All the low level functions that start with "_PyDict__" are used by the _TPyDict_ class.
+For example, the function [PyDict_GetItem](https://docs.python.org/3/c-api/dict.html#c.PyDict_GetItem) is used by the [TPyDict.GetItem](https://github.com/salvadordf/Python4Pascal/blob/c38df102906f0efe75d13ee5630ca834d422ac88/source/uP4P.PyDict.pas#L59) function. All the low level functions that start with "_PyDict__" are used by the _TPyDict_ class.
 
 All Python4Pascal unit names start with "_uP4P._" and the rest of the name is the name of the class without the "T". For example, the TPyDict class is available in the _uP4P.PyDict.pas_ unit.
 

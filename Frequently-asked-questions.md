@@ -120,3 +120,23 @@ The [SimplePythonExtension](https://github.com/salvadordf/Python4Pascal/tree/mai
 Notice that the exported functions create GlobalP4PEngine and then call GlobalP4PEngine.LoadInExtensionModule before creating the module. 
 
 It's also necessary to call _TCustomPyModule.Finalize_ before the _DestroyGlobalP4PEngine_ call. The module must be destroyed after that.
+
+### How can I run Python without installing it in the operating system?
+
+Python4Pascal can also use the embeddable Python package available in [python.org](https://www.python.org/downloads/).
+
+In the case of Windows, Linux and macOS follow these steps:
+1. Download and decompress the embeddable Python package.
+2. Open the directory where you decompressed the package and decompress the python*.zip file in a directory called "_Lib_". 
+3. Use the full path to the biggest _python*.dll_ file as the parameter in GlobalP4PEngine.Load.
+
+In the case of Android follow these steps:
+1. Download and decompress the embeddable Python package.
+2. Open the _prefix/lib_ directory and compress all the **contents** of that directory in a file called _python.zip_.
+3. python.zip must be deployed to the _"assets\internal\"_ directory.
+4. In FMX, the _System.StartUpCopy_ unit will copy python.zip to the documents directory at startup.
+5. Decompress the python.zip file in the documents directory at runtime to a "_python_" subdirectory.
+6. Concatenate the full paths to _"python/python*.*"_ and _"python/python*.*/site-packages"_ with the default path separator and set the new value to GlobalP4PEngine.ModuleSearchPaths.
+7. Use the full path to the _"libpython*.*.so"_ file as the parameter in GlobalP4PEngine.Load.
+
+See the FMX version of the [SimplePythonCodeRun](https://github.com/salvadordf/Python4Pascal/blob/8cf56897a5428bf1c099963449b5392f4f70b333/demos/Delphi_FMX/SimplePythonCodeRun/uMainForm.pas#L72) demo for all the details.

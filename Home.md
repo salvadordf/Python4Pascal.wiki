@@ -15,5 +15,5 @@ The demos have been tested in Windows 10, Windows 11, Linux Mint 22.3 and Raspbe
 * Imports more than 1200 Python library functions and types.
 * Includes many classes to handle all Python objects with Delphi/Lazarus types as arguments whenever it's possible.
 * Demos for Windows, Linux, macOS and Android.
-* It's possible to create Python modules and module extensions.
+* It's possible to create Python modules and extension modules.
 * Handles Python objects with variant types or using Delphi/Lazarus wrappers.

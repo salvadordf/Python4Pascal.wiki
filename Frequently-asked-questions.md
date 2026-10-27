@@ -106,3 +106,17 @@ Some old Delphi versions have known memory leaks while using variants and at the
 There are several ways to send and receive information from/to Python:
 1. The quickest way is just running custom Python code and add your data in the string variable with the Python code. To get the results just use the GlobalP4PEngine.OnOutputMessage event to parse the output messages with the result data.
 2. A much better way is to use a custom module, variants or wrapper classes. The functions in that module can be used by the Python code to send data in the function parameters to Delphi/Lazarus. The variants or the wrapper classes can be used by the Delphi/Lazarus code to call Python functions and get the results directly.
+
+### How can I create a Python extension module using Delphi/Lazarus?
+
+It's possible to create an [extension module](https://docs.python.org/3.15/c-api/extension-modules.html#defining-extension-modules) with Python4Pascal in Delphi or Lazarus.
+
+Extension modules are in fact a normal library (dll/so/dylib) that exports a especial function used by Python to initialize a custom module. In Windows the module extensions change the file name extension to "_pyd_" instead of "_dll_".
+
+Recent Python versions have changed the name of the exported function. Older Python versions initialize [extensions](https://docs.python.org/3.14/c-api/extension-modules.html) with _PyInit_extensionname_. Python 3.15 initializes [extensions](https://docs.python.org/3.15/c-api/extension-modules.html) with _PyModExport_extensionname_.
+
+The [SimplePythonExtension](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/SimplePythonExtension) demo shows how to create a simple module extension.
+
+Notice that the exported functions create GlobalP4PEngine and then call GlobalP4PEngine.LoadInExtensionModule before creating the module. 
+
+It's also necessary to call _TCustomPyModule.Finalize_ before the _DestroyGlobalP4PEngine_ call. The module must be destroyed after that.

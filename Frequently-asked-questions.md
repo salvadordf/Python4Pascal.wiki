@@ -88,3 +88,15 @@ The return value must be a PPyObject and in the case of NumberIsEven we use TPyB
 If you use custom modules in the main application thread you can destroy them right before the DestroyGlobalP4PEngine call but if you use custom modules in Delphi/Lazarus threads you'll have to use the TP4PThread.OnFinalizeModules and TP4PThread.OnDestroyModules events to call TCustomHeapType.Finalize and TCustomHeapType.Free respectively. See the [SimplePythonThreadWithModule](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/SimplePythonThreadWithModule) demo for all the details.
 
 See the code comments in TCustomPyModule, TPyMethodDef and TPyModuleSlotManager for more details.
+
+### How can I use Python classes from Delphi or Lazarus code?
+
+You can use Python classes with variants and using wrappers.
+
+The [PythonVariants](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/PythonVariants) demo shows how easy is to create a Python class instance and use it directly from Delphi. The _TMainForm.Run2BtnClick_ procedure creates an instance of the _MyClass_ class and uses the properties and methods as if MyClass was a normal Delphi class.
+
+If you prefer to have full control of the data type conversions or you prefer to avoid using variants then use custom wrapper as you can see in the [PythonClassWrapper](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/PythonClassWrapper) demo.
+
+PythonClassWrapper has a _TMyClass_ class that uses the Python4Pascal functions to wrap the Python class called _MyClass_. All TMyClass function results and arguments use Delphi/Lazarus types.
+
+Some old Delphi versions have known memory leaks while using variants and at the time of this writing Lazarus has issues using custom variants. In those cases it's recomended to use a Python class wrapper.

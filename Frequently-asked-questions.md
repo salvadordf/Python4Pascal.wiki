@@ -54,3 +54,37 @@ Follow these steps:
 * Call _GlobalP4PEngine.RestoreThreadState_ when the thread is terminated to set the attached thread state. This allows you to run Python in the main thread again. SimplePythonThread uses the TP4PThread.OnTerminate event to call GlobalP4PEngine.RestoreThreadState.
 
 Notice that it's possible to use different values for the TP4PThread.ThreadInit property in order to change the thread initialization method.  Read this article to know all the low details about [running Python in threads](https://docs.python.org/3/c-api/threads.html).
+
+### How can I create a Python module?
+
+Python4Pascal includes the _TCustomPyModule_ class in the uP4P.CustomPyModule unit to simplify the creation of custom Python modules.
+
+Recent Python versions have changed the way modules are initialized and for that reason we should include the old way and the new way in our custom modules until the Python project fully deprecates the old way.
+
+The TCustomPyModule.UseLegacyAPI property controls how the module is initialized. 
+
+We'll have to use a custom _TPyModuleDef_ class for the old module initialization, and a custom _TPyModuleSlotManager_ class for the new module initialization.
+
+The [SimplePythonModule](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/SimplePythonModule) shows how to use all these classes in a simple module.
+
+SimplePythonModule has a TTestModule class that inherits from TCustomPyModule and it overrides the CreateModuleDef and CreateSlotManager procedures to create a TPyTestModuleDef instance and a TPyTestSlotManager instance. 
+
+TPyTestModuleDef inherits from _TPyModuleDef_ and overrides the AddAllMethods procedure to add our custom module methods.
+
+TPyTestSlotManager inherits from _TPyModuleSlotManager_ and overrides the AddAllMethods procedure to add our custom module methods.
+
+All the AddAllMethods procedures call the AddMethod function to create a custom method with a method name, the docstring, a callback function and the flags that will indicate how the call should be constructed.
+
+The SimplePythonModule demo creates several module methods that use the [METH_VARARGS](https://github.com/salvadordf/Python4Pascal/blob/c38df102906f0efe75d13ee5630ca834d422ac88/source/uP4P.Constants.pas#L1334) flag. That means that the callback expects two PPyObject values. The first one is the _self_ object and the second parameter is called _args_ and it's a tuple object representing all arguments. 
+
+The callbacks can be implemented in any way you want but the demo calls GlobalP4PEngine.SearchModule to search for the module and then calls the module function that corresponds to that callback.
+
+For example, the demo creates a method called _is_even_ with the _mytest_is_even_ callback that will call TTestModule.NumberIsEven.
+
+Notice that the callbacks and the module functions like NumberIsEven have to deal with low level arguments and return values. We can wrap the arguments with TPyObject.Wrap and use TPyTuple.GetItem to get the argument value.
+
+The return value must be a PPyObject and in the case of NumberIsEven we use TPyBool.ReturnTrue or TPyBool.ReturnFalse to return a valid Py_True or Py_False value. It can also use TPyNone.ReturnNone to return a valid Py_None value if the callback received incorrect arguments.
+
+If you use custom modules in the main application thread you can destroy them right before the DestroyGlobalP4PEngine call but if you use custom modules in Delphi/Lazarus threads you'll have to use the TP4PThread.OnFinalizeModules and TP4PThread.OnDestroyModules events to call TCustomHeapType.Finalize and TCustomHeapType.Free respectively. See the [SimplePythonThreadWithModule](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/SimplePythonThreadWithModule) demo for all the details.
+
+See the code comments in TCustomPyModule, TPyMethodDef and TPyModuleSlotManager for more details.

@@ -125,7 +125,7 @@ It's also necessary to call _TCustomPyModule.Finalize_ before the _DestroyGlobal
 
 Python4Pascal can also use the embeddable Python package available in [python.org](https://www.python.org/downloads/).
 
-In the case of Windows, Linux and macOS follow these steps:
+In the case of Windows follow these steps:
 1. Download and decompress the embeddable Python package.
 2. Open the directory where you decompressed the package and decompress the python*.zip file in a directory called "_Lib_". 
 3. Use the full path to the biggest _python*.dll_ file as the parameter in GlobalP4PEngine.Load.

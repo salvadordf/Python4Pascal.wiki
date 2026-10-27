@@ -46,7 +46,7 @@ Python4Pascal uses the native string type for each IDE and converts the strings 
 
 Python4Pascal includes the _TP4PThread_ class in the uP4P.Thread unit to simplify running Python code in a Delphi thread. 
 
-The [SimplePythonThread](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/SimplePythonThread) shows how to use the TP4PThread class.
+The [SimplePythonThread demo](https://github.com/salvadordf/Python4Pascal/tree/main/demos/Delphi_VCL/SimplePythonThread) shows how to use the TP4PThread class.
 
 Follow these steps:
 * Call _GlobalP4PEngine.SaveThreadState_ in the main thread to detach the attached thread state and allow other threads to run Python code.

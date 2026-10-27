@@ -42,7 +42,7 @@ As you can see, some of the functions in those classes return a IPyObject instan
 
 Python4Pascal uses the native string type for each IDE and converts the strings to the string format used by the Python API automatically. 
 
-### How can I run Python code in a Delphi thread?
+### How can I run Python code in a Delphi/Lazarus thread?
 
 Python4Pascal includes the _TP4PThread_ class in the uP4P.Thread unit to simplify running Python code in a Delphi thread. 
 

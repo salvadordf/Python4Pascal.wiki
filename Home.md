@@ -16,4 +16,4 @@ The demos have been tested in Windows 10, Windows 11, Linux Mint 22.3 and Raspbe
 * Includes many classes to handle all Python objects with Delphi/Lazarus types as arguments whenever it's possible.
 * Demos for Windows, Linux, macOS and Android.
 * It's possible to create Python modules and module extensions.
-* Handles Python objects with variant types or using Delphi wrappers.
+* Handles Python objects with variant types or using Delphi/Lazarus wrappers.

@@ -140,3 +140,7 @@ In the case of Android follow these steps:
 7. Use the full path to the _"libpython*.*.so"_ file as the parameter in GlobalP4PEngine.Load.
 
 See the FMX version of the [SimplePythonCodeRun](https://github.com/salvadordf/Python4Pascal/blob/8cf56897a5428bf1c099963449b5392f4f70b333/demos/Delphi_FMX/SimplePythonCodeRun/uMainForm.pas#L72) demo for all the details.
+
+### How can I run Python in Windows 7?
+
+You'll need to use an early Python 3.8 version. Python 3.8.15 is the most recent version shown as working on Windows 7 but you'll have to build it yourself or [download Python 3.8.10](https://www.python.org/downloads/release/python-3810/).
